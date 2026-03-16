@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stringer — Guitar Tuner</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="modal-overlay" id="helpModal">
+      <div class="modal">
+        <div class="modal-header">
+          <div class="modal-title">HOW TO TUNE YOUR GUITAR</div>
+          <button class="modal-close-btn" id="modalClose">&#x2715;</button>
+        </div>
+        <div class="modal-body">
+          <p class="modal-intro">
+            Tuning is just matching your strings to the right notes. Here's all
+            you need to know.
+          </p>
+
+          <div class="modal-section">
+            <div class="modal-section-title">THE BASICS</div>
+            <p>
+              Hit <strong>START TUNING</strong> and play a string. The big
+              letter tells you what note it's detecting. The needle shows
+              whether you're sharp (too high) or flat (too low).
+              <strong>Chase the green</strong> &mdash; when the needle lands in
+              the centre and the note turns green, that string is in tune.
+            </p>
+          </div>
+
+          <div class="modal-section">
+            <div class="modal-section-title">
+              STANDARD TUNING &mdash; E A D G B e
+            </div>
+            <div class="modal-strings-guide">
+              <div class="string-guide-row">
+                <span class="sg-num">6th string</span
+                ><span class="sg-note">E</span
+                ><span class="sg-desc">Thickest &mdash; lowest</span>
+              </div>
+              <div class="string-guide-row">
+                <span class="sg-num">5th string</span
+                ><span class="sg-note">A</span><span class="sg-desc"></span>
+              </div>
+              <div class="string-guide-row">
+                <span class="sg-num">4th string</span
+                ><span class="sg-note">D</span><span class="sg-desc"></span>
+              </div>
+              <div class="string-guide-row">
+                <span class="sg-num">3rd string</span
+                ><span class="sg-note">G</span><span class="sg-desc"></span>
+              </div>
+              <div class="string-guide-row">
+                <span class="sg-num">2nd string</span
+                ><span class="sg-note">B</span><span class="sg-desc"></span>
+              </div>
+              <div class="string-guide-row">
+                <span class="sg-num">1st string</span
+                ><span class="sg-note">e</span
+                ><span class="sg-desc">Thinnest &mdash; highest</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-section">
+            <div class="modal-section-title">REFERENCE TONES</div>
+            <p>
+              Not sure what the note should <em>sound</em> like?
+              <strong>Hold down</strong> any string button below the tuner to
+              hear it. Play your string alongside and listen for them to merge
+              into one sound &mdash; that's in tune.
+            </p>
+          </div>
+
+          <div class="modal-section">
+            <div class="modal-section-title">A USEFUL TIP</div>
+            <p>
+              Tune <em>up</em> to a note rather than down &mdash; if you're
+              sharp, go past it and come back up. Strings settle better and stay
+              in tune longer this way.
+            </p>
+          </div>
+        </div>
+        <button class="modal-start-btn" id="modalClose2">
+          GOT IT &mdash; LET'S TUNE
+        </button>
+      </div>
+    </div>
+
+    <div class="app">
+      <div class="header">
+        <div class="brand">STRINGER</div>
+        <div class="header-right">
+          <div class="sub">Chromatic Tuner</div>
+          <button class="help-btn" id="helpBtn" title="How to tune">?</button>
+        </div>
+      </div>
+
+      <div class="display-panel">
+        <div class="note-display">
+          <div class="note-name idle" id="noteName">&mdash;</div>
+          <div class="note-meta">
+            <div class="freq-display" id="freqDisplay">&mdash; Hz</div>
+            <div class="octave-display" id="octaveDisplay">OCT &mdash;</div>
+          </div>
+        </div>
+
+        <div class="meter-container">
+          <svg
+            class="meter-svg"
+            viewBox="0 0 360 64"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <line
+              x1="20"
+              y1="56"
+              x2="340"
+              y2="56"
+              stroke="#222"
+              stroke-width="1"
+            />
+            <line
+              x1="20"
+              y1="48"
+              x2="20"
+              y2="56"
+              stroke="#333"
+              stroke-width="1"
+            />
+            <line
+              x1="55"
+              y1="51"
+              x2="55"
+              y2="56"
+              stroke="#333"
+              stroke-width="1"
+            />
+            <line
+              x1="90"
+              y1="51"
+              x2="90"
+              y2="56"
+              stroke="#333"
+              stroke-width="1"
+            />
+            <line
+              x1="125"
+              y1="51"
+              x2="125"
+              y2="56"
+              stroke="#333"
+              stroke-width="1"
+            />
+            <line
+              x1="180"
+              y1="42"
+              x2="180"
+              y2="56"
+              stroke="#444"
+              stroke-width="1.5"
+            />
+            <line
+              x1="235"
+              y1="51"
+              x2="235"
+              y2="56"
+              stroke="#333"
+              stroke-width="1"
+            />
+            <line
+              x1="270"
+              y1="51"
+              x2="270"
+              y2="56"
+              stroke="#333"
+              stroke-width="1"
+            />
+            <line
+              x1="305"
+              y1="51"
+              x2="305"
+              y2="56"
+              stroke="#333"
+              stroke-width="1"
+            />
+            <line
+              x1="340"
+              y1="48"
+              x2="340"
+              y2="56"
+              stroke="#333"
+              stroke-width="1"
+            />
+            <text
+              x="18"
+              y="44"
+              fill="#444"
+              font-family="JetBrains Mono"
+              font-size="9"
+              text-anchor="middle"
+            >
+              -50
+            </text>
+            <text
+              x="180"
+              y="38"
+              fill="#444"
+              font-family="JetBrains Mono"
+              font-size="9"
+              text-anchor="middle"
+            >
+              0
+            </text>
+            <text
+              x="342"
+              y="44"
+              fill="#444"
+              font-family="JetBrains Mono"
+              font-size="9"
+              text-anchor="middle"
+            >
+              +50
+            </text>
+            <rect
+              x="168"
+              y="52"
+              width="24"
+              height="4"
+              fill="rgba(57,255,20,0.2)"
+              rx="1"
+            />
+            <line
+              id="needle"
+              x1="180"
+              y1="14"
+              x2="180"
+              y2="56"
+              stroke="#555"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+            <circle id="needleDot" cx="180" cy="14" r="4" fill="#555" />
+          </svg>
+        </div>
+
+        <div class="cents-readout">
+          CENTS <span id="centsVal" class="in-tune">&mdash;</span>
+        </div>
+      </div>
+
+      <div class="strings-panel">
+        <div class="strings-label">
+          Hold a button to hear the reference tone
+        </div>
+        <div class="strings-row" id="stringsRow"></div>
+      </div>
+
+      <button class="start-btn" id="startBtn">
+        <span id="startBtnText">START TUNING</span>
+      </button>
+
+      <div class="signal-bar">
+        <div class="signal-label">SIG</div>
+        <div class="signal-dots" id="signalDots">
+          <div class="signal-dot"></div>
+          <div class="signal-dot"></div>
+          <div class="signal-dot"></div>
+          <div class="signal-dot"></div>
+          <div class="signal-dot"></div>
+        </div>
+        <div class="status" id="statusText">READY</div>
+      </div>
+    </div>
+
+    <script src="tuner.js"></script>
+    <script>
+      document
+        .getElementById("modalClose2")
+        .addEventListener("click", hideModal);
+    </script>
+  </body>
+</html>
